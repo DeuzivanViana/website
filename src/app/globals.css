@@ -279,7 +279,23 @@
     @apply bg-s1 border border-line rounded-xl p-4 overflow-x-auto text-[14px] leading-relaxed;
   }
   .prose-post pre code {
-    @apply bg-transparent border-0 p-0;
+    @apply bg-transparent border-0 p-0 text-[13.5px];
+    display: grid;
+  }
+  .prose-post figure[data-rehype-pretty-code-figure] {
+    margin-inline: 0;
+  }
+  .prose-post [data-line] {
+    @apply px-0;
+  }
+  .prose-post [data-highlighted-line] {
+    @apply bg-acc/10 -mx-4 px-4 border-l-2 border-acc;
+  }
+  .prose-post [data-rehype-pretty-code-title] {
+    @apply font-mono text-xs text-mut bg-s2 border border-b-0 border-line rounded-t-xl px-4 py-2;
+  }
+  .prose-post [data-rehype-pretty-code-title] + pre {
+    @apply rounded-t-none;
   }
   .prose-post hr {
     @apply border-line my-10;

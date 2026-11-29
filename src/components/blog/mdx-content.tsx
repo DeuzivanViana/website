@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeKatex from "rehype-katex";
+import rehypePrettyCode, { type Options as PrettyCodeOptions } from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -15,6 +16,12 @@ function MdxLink({ href = "", ...props }: ComponentProps<"a">) {
 
 const components = { a: MdxLink };
 
+const prettyCodeOptions: PrettyCodeOptions = {
+  theme: "vitesse-dark",
+  keepBackground: false,
+  defaultLang: "plaintext",
+};
+
 export function MdxContent({ source, format = "mdx" }: { source: string; format?: "md" | "mdx" }) {
   return (
     <MDXRemote
@@ -26,6 +33,7 @@ export function MdxContent({ source, format = "mdx" }: { source: string; format?
           remarkPlugins: [remarkGfm, remarkMath],
           rehypePlugins: [
             rehypeKatex,
+            [rehypePrettyCode, prettyCodeOptions],
             rehypeSlug, [rehypeAutolinkHeadings, { behavior: "wrap", properties: { className: ["heading-anchor"] } }],
           ],
         },
