@@ -4,24 +4,23 @@ description: "Como faço para fazer o efeito de movimentação de câmera usando
 date: "2026-10-08"
 topic: "code"
 tags: ["teach", "programming"]
+lang: "pt"
 ---
 
 Para iniciar, você deve entender que o movimento das câmeras nos jogos nada mais é que movimentar tudo na cena mas de tal forma que pareca que há uma câmera no jogo. Tanto em cenas 3D quanto em cenas 2D, tudo é apenas uma mágica da matemática.
 
 Obviamente existe muitas maneiras de conseguir reproduzir isso matematicamente em jogos, e uma das formas que mais gosto é a seguiente equação:
 
-$$$
-S_x = \frac{\frac{W}{2} - E_x - S_x }{J}
-$$$
-<br/>
-**a equação está bugado não está mostrando corretamente**
+$$
+S_x \leftarrow S_x + \frac{\frac{W}{2} - E_x - S_x}{J}
+$$
 
 Você tem que adapta-la ao suas necessidades e botar com que o centro se ajuste com o tamanho do seu personagem, mas vou explicar o que cada variável representa:
 
-- $ S_x $ `scroll.position.x` É a posição do scroll em X, o tanto que deve deslocar todos os objetos na cena.
-- $ \frac{W}{2} $ é o tamanho máximo da tela dividido por 2, então, espera-se que o scroll deixe a câmera centralida.
-- $ E_x $ é a posição X da entidade referência, o qual a "câmera" se ajustara, assim ela em outra palavras deve seguir a entidade/player.
-- $ J $ é o quão lento a camera deve ficar para se estabilizar no meio da tela, dando aquela sensação de movimento suave.
+- $S_x$ `scroll.position.x` É a posição do scroll em X, o tanto que deve deslocar todos os objetos na cena.
+- $\frac{W}{2}$ é o tamanho máximo da tela dividido por 2, então, espera-se que o scroll deixe a câmera centralida.
+- $E_x$ é a posição X da entidade referência, o qual a "câmera" se ajustara, assim ela em outra palavras deve seguir a entidade/player.
+- $J$ é o quão lento a camera deve ficar para se estabilizar no meio da tela, dando aquela sensação de movimento suave.
 
 ## Simplificando com código
 Para ficar mais didático, vou expressar esse equação em código C++ simples usando o raylib.

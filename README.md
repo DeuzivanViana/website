@@ -30,7 +30,10 @@ Site-wide settings live in [`src/config/site.ts`](src/config/site.ts). The domai
 ## Content
 
 - Projects, tools, `/now` and notes: [`src/data`](src/data)
-- Blog posts: [`content/blog`](content/blog), one `.mdx` file per post. The file name is the slug.
+- Blog posts: [`content/blog`](content/blog), one file per post. The file name is the slug.
+  - `.mdx` supports JSX components; curly braces outside code and math must be escaped (`\{`).
+  - `.md` is plain Markdown, the safest choice for posts pasted from other platforms.
+  - Math works in both: `$inline$` and `$$block$$` (LaTeX, rendered with KaTeX).
 
 ```mdx
 ---
@@ -40,6 +43,7 @@ date: "2026-11-26"
 updated: "2026-12-01" # optional
 topic: "code"
 tags: ["rust", "learning"]
+lang: "pt" # optional, defaults to the site language
 draft: false # optional, true hides the post
 ---
 ```
