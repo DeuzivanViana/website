@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: post.updated ?? post.date,
       authors: [siteConfig.url],
       tags: post.tags,
+      locale: post.lang === "pt" ? "pt_BR" : siteConfig.locale,
     },
     twitter: { card: "summary_large_image", title: post.title, description: post.description },
   };
@@ -62,7 +63,7 @@ export default async function PostPage({ params }: Props) {
         url,
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         image: `${url}/opengraph-image`,
-        inLanguage: siteConfig.language,
+        inLanguage: post.lang,
         keywords: post.tags.join(", "),
         wordCount: post.content.split(/\s+/).filter(Boolean).length,
         author: { "@type": "Person", name: siteConfig.author.name, url: siteConfig.url },
@@ -92,7 +93,7 @@ export default async function PostPage({ params }: Props) {
         </Link>
         <CopyLinkButton />
       </div>
-      <article className="mx-auto max-w-[680px] pt-10 pb-24">
+      <article lang={post.lang} className="mx-auto max-w-[680px] pt-10 pb-24">
         <header>
           <div className="flex flex-wrap gap-3 font-mono text-[13px] text-mut">
             <time dateTime={post.date}>{formatLongDate(post.date)}</time>
@@ -105,7 +106,7 @@ export default async function PostPage({ params }: Props) {
           <p className="mb-9 border-b border-line pb-8 text-xl leading-[1.55] text-mut">{post.description}</p>
         </header>
         <div className="prose-post">
-          <MdxContent source={post.content} />
+          <MdxContent source={post.content} format={post.format} />
         </div>
         <footer className="mt-10">
           <Tags items={post.tags} prefix="#" />

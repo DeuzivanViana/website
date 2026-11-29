@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { cache } from "react";
+import { siteConfig } from "@/config/site";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "blog");
 const WORDS_PER_MINUTE = 200;
@@ -14,12 +15,13 @@ export type PostMeta = {
   updated?: string;
   topic: string;
   tags: string[];
+  lang: string;
   readingMinutes: number;
 };
 
-export type Post = PostMeta & { content: string };
+export type Post = PostMeta & { content: string; format: "md" | "mdx" };
 
-type Frontmatter = Omit<PostMeta, "slug" | "readingMinutes"> & { draft?: boolean };
+type Frontmatter = Omit<PostMeta, "slug" | "readingMinutes" | "lang"> & { lang?: string } & { draft?: boolean };
 
 function readPost(file: string): (Post & { draft: boolean }) | null {
   const slug = file.replace(/\.mdx?$/, "");
@@ -41,9 +43,11 @@ function readPost(file: string): (Post & { draft: boolean }) | null {
     updated: fm.updated,
     topic: fm.topic ?? "notes",
     tags: fm.tags ?? [],
+    lang: fm.lang ?? siteConfig.language,
     readingMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
     draft: Boolean(fm.draft),
     content,
+    format: file.endsWith(".md") ? "md" : "mdx",
   };
 }
 
@@ -69,6 +73,6 @@ export function getAdjacentPost(slug: string) {
 }
 
 export function toMeta(post: Post): PostMeta {
-  const { slug, title, description, date, updated, topic, tags, readingMinutes } = post;
-  return { slug, title, description, date, updated, topic, tags, readingMinutes };
+  const { slug, title, description, date, updated, topic, tags, lang, readingMinutes } = post;
+  return { slug, title, description, date, updated, topic, tags, lang, readingMinutes };
 }
