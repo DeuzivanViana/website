@@ -8,6 +8,7 @@ export const projects: Project[] = [
     image: "fhe",
     description: "Landing page for a photographer, showcasing his work to a wider audience.",
     tags: ["Next.js"],
+    handcrafted: true,
   },
   {
     name: "Anuncia Comigo",
@@ -16,6 +17,7 @@ export const projects: Project[] = [
     image: "anuncia",
     description: "Landing page for a paid traffic manager, built from a reference provided by the client.",
     tags: ["Next.js"],
+    handcrafted: true,
   },
   {
     name: "Flipper Ino",
@@ -25,6 +27,7 @@ export const projects: Project[] = [
     description:
       "Firmware inspired by Flipper Zero, aiming at pentest and hardware hacking features. The base menu is done.",
     tags: ["C++", "Arduino", "Adafruit"],
+    handcrafted: true,
     repo: "DeuzivanViana/Flipper-Ino-A03",
   },
   {
@@ -35,6 +38,7 @@ export const projects: Project[] = [
     description:
       "Newton's law of universal gravitation applied to thousands of particles until they form something like a planet.",
     tags: ["C++", "raylib"],
+    handcrafted: true,
     repo: "DeuzivanViana/planet-collision-simulation",
   },
   {
@@ -44,6 +48,7 @@ export const projects: Project[] = [
     image: "life",
     description: "Conway's cellular automaton: a grid of cells that live or die based on a few simple rules.",
     tags: ["C++", "raylib"],
+    handcrafted: true,
     repo: "DeuzivanViana/game-of-life-raylib",
   },
   {
@@ -54,6 +59,7 @@ export const projects: Project[] = [
     description:
       "2D platformer with procedural world, structure and ore generation, including rarity and depth mechanics.",
     tags: ["C++", "SDL2"],
+    handcrafted: true,
     repo: "120c0/SDL2-The-Last-World-test",
   },
   {
@@ -62,12 +68,14 @@ export const projects: Project[] = [
     image: "shortlink",
     description: "A URL shortener built from scratch, with an admin dashboard and roles for user permissions.",
     tags: ["Web app"],
+    handcrafted: true,
   },
   {
     name: "Wallet System",
     status: "shipped",
     description: "Value transfers between two people, built to study authentication and databases.",
     tags: ["Next.js", "Supabase", "Tailwind"],
+    handcrafted: true,
     repo: "DeuzivanViana/wallet-system",
   },
   {
@@ -77,6 +85,7 @@ export const projects: Project[] = [
     description:
       "A simulation of a digital wallet with a database and several security mechanisms, to understand banking concepts.",
     tags: ["Next.js", "Redux", "SQLite"],
+    handcrafted: true,
     repo: "120c0/Fazueli-Wallet",
   },
   {
@@ -85,6 +94,7 @@ export const projects: Project[] = [
     image: "chess",
     description: "A simple chess game with piece movement logic.",
     tags: ["C++", "raylib"],
+    handcrafted: true,
   },
   {
     name: "Password Generator",
@@ -92,6 +102,7 @@ export const projects: Project[] = [
     image: "password",
     description: "A password generator for Android.",
     tags: ["Java", "Android"],
+    handcrafted: true,
     repo: "DeuzivanViana/Password-Generator",
   },
   {
@@ -100,6 +111,7 @@ export const projects: Project[] = [
     image: "xfile",
     description: "A file explorer for Android.",
     tags: ["Java", "Android"],
+    handcrafted: true,
     repo: "DeuzivanViana/X-File-Manager",
   },
   {
@@ -108,6 +120,7 @@ export const projects: Project[] = [
     image: "sandbox",
     description: "A falling-sand simulator made to practice math.",
     tags: ["Python", "Pygame"],
+    handcrafted: true,
     repo: "DeuzivanLima/Lazy-Sandbox",
   },
   {
@@ -116,6 +129,7 @@ export const projects: Project[] = [
     image: "noobank",
     description: "A mobile banking interface to simulate basic banking flows.",
     tags: ["Next.js"],
+    handcrafted: true,
     repo: "120c0/NoobBank-Mobile-Layout",
   },
   {
@@ -124,6 +138,7 @@ export const projects: Project[] = [
     image: "blog",
     description: "A responsive blog layout from when I was learning the fundamentals.",
     tags: ["HTML", "CSS", "JavaScript"],
+    handcrafted: true,
     repo: "120c0/xnork-blog-site",
   },
   {
@@ -132,6 +147,7 @@ export const projects: Project[] = [
     image: "platform",
     description: "A platformer with random world generation, to understand game physics.",
     tags: ["C++", "SDL2"],
+    handcrafted: true,
     repo: "120c0/SDL2-2D-Game-Plataform",
   },
   {
@@ -140,6 +156,7 @@ export const projects: Project[] = [
     image: "rocket",
     description: "Universal gravitation and particles applied to rockets in orbit.",
     tags: ["C++", "SDL2"],
+    handcrafted: true,
     repo: "120c0/RocketSimulator",
   },
   {
@@ -148,6 +165,7 @@ export const projects: Project[] = [
     image: "particle",
     description: "A small particle system exploring math concepts.",
     tags: ["C++", "SDL2"],
+    handcrafted: true,
     repo: "120c0/SDL2-Particle-System",
   },
   {
@@ -156,6 +174,7 @@ export const projects: Project[] = [
     image: "tile",
     description: "Loads Tiled tilesets (TMX) in an unusual way I came up with.",
     tags: ["C++", "SDL2", "TinyXML"],
+    handcrafted: true,
     repo: "120c0/SDL2-Load-TMX-From-Tiled",
   },
 ];

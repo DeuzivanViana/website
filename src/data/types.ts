@@ -6,6 +6,8 @@ export type Project = {
   status: ProjectStatus;
   tags: string[];
   group?: "client" | "featured";
+  /** Written by hand, without AI writing the code. Shows a "handcrafted" tag next to the stack tags. */
+  handcrafted?: boolean;
   image?: string;
   repo?: string;
 };
