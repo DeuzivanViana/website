@@ -3,7 +3,7 @@ import { projectImage } from "@/data/images";
 import type { Project } from "@/data/types";
 import { githubUrl } from "@/lib/format";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { Tags } from "@/components/ui/tags";
+import { HandcraftedTag, Tags } from "@/components/ui/tags";
 
 export function ProjectCard({ project }: { project: Project }) {
   const content = (
@@ -24,7 +24,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <StatusBadge status={project.status} />
       </div>
       <p className="flex-1 text-[15px] text-mut">{project.description}</p>
-      <Tags items={project.tags} />
+      <Tags items={project.tags}>{project.handcrafted && <HandcraftedTag />}</Tags>
     </div>
   );
 

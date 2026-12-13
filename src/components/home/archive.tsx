@@ -9,14 +9,14 @@ import type { Project } from "@/data/types";
 import { githubUrl } from "@/lib/format";
 import { SectionHeader } from "@/components/ui/section-header";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { Tags } from "@/components/ui/tags";
+import { HandcraftedTag, Tags } from "@/components/ui/tags";
 
 type Filter = (typeof archiveFilters)[number];
 
 function ArchiveRow({ project }: { project: Project }) {
   const body = (
     <>
-      <div className="grid aspect-video w-[72px] place-items-center overflow-hidden rounded-md border border-line bg-s2 font-mono text-xs text-mut md:w-24">
+      <div className="shot grid aspect-video w-[72px] place-items-center overflow-hidden rounded-md border border-line bg-s2 font-mono text-xs text-mut md:w-24">
         {project.image ? (
           <Image src={projectImage(project.image)} alt="" width={96} height={54} className="h-full w-full object-cover" />
         ) : (
@@ -26,7 +26,7 @@ function ArchiveRow({ project }: { project: Project }) {
       <div>
         <h3 className="text-[15px] font-medium">{project.name}</h3>
         <p className="mt-0.5 mb-2 text-sm text-mut">{project.description}</p>
-        <Tags items={project.tags} />
+        <Tags items={project.tags}>{project.handcrafted && <HandcraftedTag />}</Tags>
       </div>
       <div className="col-start-2 flex items-center justify-between gap-2 md:col-start-auto md:flex-col md:items-end">
         <StatusBadge status={project.status} />

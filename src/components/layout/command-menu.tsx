@@ -71,7 +71,7 @@ export function CommandMenuProvider({ posts, children }: { posts: PostMeta[]; ch
         group: "Projects",
         icon: "›",
         label: project.name,
-        keywords: `${project.tags.join(" ")} ${project.status}`,
+        keywords: `${project.tags.join(" ")} ${project.status}${project.handcrafted ? " handcrafted" : ""}`,
         run: project.repo ? external(githubUrl(project.repo)) : () => goToSection("projects"),
       })),
       {

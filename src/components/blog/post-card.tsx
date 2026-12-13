@@ -6,9 +6,9 @@ export function PostCard({ post, featured = false }: { post: PostMeta; featured?
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className={`flex w-full flex-col gap-2.5 rounded-[14px] border border-line bg-s1 text-left transition-colors hover:border-line-hover hover:bg-[#17171a] ${
+      className={`flex w-full flex-col gap-2.5 rounded-[14px] border border-line bg-s1 text-left transition-colors hover:border-line-hover hover:bg-s1-hover ${
         featured
-          ? "h-full justify-end bg-[radial-gradient(120%_90%_at_100%_0%,#9FB8A01a,transparent_55%)] p-[clamp(24px,3.5vw,36px)]"
+          ? "h-full justify-end bg-[radial-gradient(120%_90%_at_100%_0%,color-mix(in_srgb,var(--color-acc)_10%,transparent),transparent_55%)] p-[clamp(24px,3.5vw,36px)]"
           : "p-[22px]"
       }`}
     >

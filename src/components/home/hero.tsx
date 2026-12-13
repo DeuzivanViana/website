@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { clientProjects } from "@/data/projects";
-import { getStackBreakdown, totalProjects } from "@/data/stack";
+import { totalProjects } from "@/data/stack";
 import { tools } from "@/data/tools";
 import { TypedName } from "./typed-name";
 
@@ -10,13 +10,10 @@ const stats = [
   { value: tools.length, label: "tools in daily use" },
   { value: "3+", label: "years building" },
   { value: clientProjects.length, label: "client sites shipped" },
+  { value: "PT · EN", label: "native · learning" },
 ];
 
-const languages = ["Portuguese · native", "English · learning"];
-
 export function Hero() {
-  const stack = getStackBreakdown();
-
   return (
     <header className="pt-[clamp(80px,14vh,160px)] pb-16">
       <span className="reveal inline-flex items-center gap-2 rounded-full border border-line bg-s1/70 py-[5px] pr-3 pl-2.5 text-[13px] text-mut">
@@ -45,40 +42,6 @@ export function Hero() {
           </div>
         ))}
       </dl>
-      <div className="reveal mt-5 flex flex-wrap gap-2">
-        {languages.map((lang) => (
-          <span key={lang} className="rounded-full border border-line px-3 py-1 text-[13px] text-mut">
-            {lang}
-          </span>
-        ))}
-      </div>
-      <div
-        className="reveal mt-14 rounded-[14px] border border-line bg-s1/80 px-5 py-[18px]"
-        aria-label="Technologies across projects"
-      >
-        <div className="mb-3.5 flex flex-wrap justify-between gap-3 text-[13px] text-mut">
-          <span className="text-ink">What my projects are built with</span>
-          <span>by number of projects</span>
-        </div>
-        <div className="mt-1 mb-4 flex h-2.5 gap-0.5 overflow-hidden rounded-full">
-          {stack.map((item) => (
-            <i
-              key={item.name}
-              title={item.name}
-              className="block h-full"
-              style={{ width: `${item.share}%`, background: item.color }}
-            />
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-mut">
-          {stack.map((item) => (
-            <span key={item.name} className="inline-flex items-center gap-2 whitespace-nowrap">
-              <i className="size-2 rounded-[2px]" style={{ background: item.color }} />
-              {item.name} <b className="font-medium text-ink">{item.count}</b>
-            </span>
-          ))}
-        </div>
-      </div>
     </header>
   );
 }

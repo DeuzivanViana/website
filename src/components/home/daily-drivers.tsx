@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { toolImage } from "@/data/images";
 import { tools } from "@/data/tools";
-import type { Tool, ToolScreens } from "@/data/types";
+import type { Tool, ToolExample, ToolScreens } from "@/data/types";
 import { githubUrl } from "@/lib/format";
 import { PointerGlow } from "@/components/ui/pointer-glow";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Tags } from "@/components/ui/tags";
+import { CodeImagePreview } from "./code-image-preview";
 
 function Screenshot({ name, alt, sizes }: { name: string; alt: string; sizes: string }) {
   const { src, width, height } = toolImage(name);
@@ -52,7 +53,41 @@ function ToolStage({ name, screens }: { name: string; screens: ToolScreens }) {
           <Phone name={screens.phone} alt={`${name} code editor`} />
         </div>
       );
+    case "code-image":
+      return <CodeImagePreview />;
   }
+}
+
+function ToolExamples({ name, examples }: { name: string; examples: ToolExample[] }) {
+  return (
+    <div className="border-t border-line pt-7 min-[861px]:col-span-2">
+      <p className="mb-5 text-[13px] text-mut">
+        <span className="text-ink">Example projects in {name}</span> · built and run on the phone
+      </p>
+      <ul className="grid list-none grid-cols-2 gap-x-4 gap-y-7 p-0 md:grid-cols-4">
+        {examples.map((example) => {
+          const { src, width, height } = toolImage(example.image);
+          return (
+            <li key={example.name} className="text-center">
+              <div className="example-phone mx-auto w-full max-w-[170px] overflow-hidden rounded-[18px] border-4 border-frame bg-black shadow-[0_18px_40px_#0009]">
+                <Image
+                  src={src}
+                  alt={`${example.name}: ${example.summary}`}
+                  width={width}
+                  height={height}
+                  sizes="170px"
+                  className="block h-auto w-full"
+                />
+              </div>
+              <h4 className="mt-3.5 text-[15px] font-medium">{example.name}</h4>
+              <p className="font-mono text-xs text-acc">{example.stack}</p>
+              <p className="mx-auto mt-1 max-w-[200px] text-[13px] text-pretty text-mut">{example.summary}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
 
 function ToolCard({ tool }: { tool: Tool }) {
@@ -62,7 +97,7 @@ function ToolCard({ tool }: { tool: Tool }) {
       <div>
         <div className="mb-3.5 flex flex-wrap items-center gap-2">
           <span className="status border-acc/40 bg-acc/8 text-acc">in daily use</span>
-          <span className="rounded-full border border-vibe/25 bg-vibe/5 px-[9px] py-0.5 font-mono text-xs whitespace-nowrap text-vibe">
+          <span className="rounded-md border border-vibe/25 bg-vibe/5 px-2 py-[2px] font-mono text-xs whitespace-nowrap text-vibe">
             ✦ vibe coded
           </span>
         </div>
@@ -78,9 +113,15 @@ function ToolCard({ tool }: { tool: Tool }) {
         </ul>
         <Tags items={tool.tags} />
         <div className="mt-5 flex flex-wrap gap-2.5">
-          <a className="btn btn-primary min-h-10 text-sm" href={`${repo}/releases`}>
-            Download
-          </a>
+          {tool.liveUrl ? (
+            <a className="btn btn-primary min-h-10 text-sm" href={tool.liveUrl}>
+              Open app ↗
+            </a>
+          ) : (
+            <a className="btn btn-primary min-h-10 text-sm" href={`${repo}/releases`}>
+              Download
+            </a>
+          )}
           <a className="btn min-h-10 text-sm" href={repo}>
             Source ↗
           </a>
@@ -92,6 +133,7 @@ function ToolCard({ tool }: { tool: Tool }) {
       >
         <ToolStage name={tool.name} screens={tool.screens} />
       </div>
+      {tool.examples && <ToolExamples name={tool.name} examples={tool.examples} />}
     </PointerGlow>
   );
 }
