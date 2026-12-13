@@ -19,9 +19,12 @@ const families: Record<string, string> = {
   Room: "Kotlin",
   Hilt: "Kotlin",
   WorkManager: "Kotlin",
+  Coroutines: "Kotlin",
   "yt-dlp": "Kotlin",
   egui: "Rust",
   HID: "Rust",
+  Canvas: "TypeScript",
+  Vite: "TypeScript",
   CSS: "HTML",
   JavaScript: "HTML",
 };

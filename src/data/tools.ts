@@ -3,22 +3,79 @@ import type { Tool } from "./types";
 export const tools: Tool[] = [
   {
     name: "NativeForge",
-    version: "0.12.1",
+    version: "0.15.3",
     platform: "Android",
     summary: "A C and C++ IDE that compiles on the phone, from code to a standalone APK.",
     features: [
       "clangd completion and live errors, builds with clang and CMake, Make or Ninja",
-      "Runs console programs in a real terminal and graphics full screen: OpenGL ES, Vulkan, raylib, SFML, SDL, Dear ImGui",
-      "Exports any program as its own APK with name, package id and version",
+      "Runs console programs in a real terminal and graphics full screen: OpenGL ES, Vulkan, raylib, SFML, SDL, Dear ImGui, LVGL, Slint",
+      "Exports any program as its own APK or Play Store bundle, and console programs to the web with WebAssembly",
       "Remote access: the same IDE in a computer browser, with the program streamed from the phone",
     ],
     tags: ["Kotlin", "C++", "clang", "CMake"],
     repo: "DeuzivanViana/NativeForge",
     screens: { kind: "combo", window: "nf-voxel", phone: "nf-editor" },
+    examples: [
+      {
+        name: "Phone dashboard",
+        stack: "Slint + SDL3",
+        summary: "Battery, CPU, memory, storage and temperatures",
+        image: "nf-dashboard",
+      },
+      {
+        name: "Inode",
+        stack: "SDL3",
+        summary: "Two-pane file manager with archives and viewers",
+        image: "nf-inode",
+      },
+      {
+        name: "NetSpecter",
+        stack: "raylib",
+        summary: "Finds and identifies devices on your Wi-Fi",
+        image: "nf-netspecter",
+      },
+      {
+        name: "TagShell",
+        stack: "SDL3 + JNI",
+        summary: "Reads, writes and edits NFC tags",
+        image: "nf-tagshell",
+      },
+    ],
+  },
+  {
+    name: "Ping",
+    version: "1.0.1",
+    platform: "Android",
+    summary: "Maps every device on your Wi-Fi and works out what each one is: phone, TV, printer, camera or console.",
+    features: [
+      "Scans the whole subnet with ICMP and TCP probes, so devices that ignore ping are found too",
+      "Names devices from mDNS, UPnP, NetBIOS, open ports, HTTP banners and about 35,000 MAC vendors",
+      "Speed test, live latency and traffic charts, and a stats-for-nerds view of the Wi-Fi link",
+      "Remembers every device it has seen, with no ads, accounts or trackers",
+    ],
+    tags: ["Kotlin", "Jetpack Compose", "Room", "Coroutines"],
+    repo: "DeuzivanViana/ping-android",
+    screens: { kind: "phones", images: ["ping-devices", "ping-home", "ping-speed"] },
+  },
+  {
+    name: "code2img",
+    version: "0.1.0",
+    platform: "Web",
+    summary: "Turns source code into polished images, edited right on the picture and exported as PNG.",
+    features: [
+      "Type or paste straight onto the image, highlighted live in 23 languages",
+      "26 themes, 15 fonts, Windows, Linux or code-only frames, gradient, solid or transparent backgrounds",
+      "Drawn on a canvas, so the preview is exactly the exported image, at 1x to 4x",
+      "No runtime dependencies, served as a static site on GitHub Pages",
+    ],
+    tags: ["TypeScript", "Canvas", "Vite"],
+    repo: "DeuzivanViana/code2img",
+    liveUrl: "https://deuzivanviana.github.io/code2img/",
+    screens: { kind: "code-image" },
   },
   {
     name: "Focus",
-    version: "1.0.1",
+    version: "1.1.0",
     platform: "Android",
     summary: "A calm, offline study companion: Pomodoro, statistics, goals, routine and spaced reviews.",
     features: [
@@ -63,7 +120,7 @@ export const tools: Tool[] = [
   },
   {
     name: "TMouseOpen",
-    version: "0.4.0",
+    version: "0.4.1",
     platform: "Linux",
     summary: "A Linux configurator for my Titorion gaming mouse, which only had Windows software.",
     features: [
