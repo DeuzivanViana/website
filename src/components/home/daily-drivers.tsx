@@ -69,7 +69,7 @@ function ToolExamples({ name, examples }: { name: string; examples: ToolExample[
           const { src, width, height } = toolImage(example.image);
           return (
             <li key={example.name} className="text-center">
-              <div className="example-phone mx-auto w-full max-w-[170px] overflow-hidden rounded-[18px] border-4 border-[#26262a] bg-black shadow-[0_18px_40px_#0009]">
+              <div className="example-phone mx-auto w-full max-w-[170px] overflow-hidden rounded-[18px] border-4 border-frame bg-black shadow-[0_18px_40px_#0009]">
                 <Image
                   src={src}
                   alt={`${example.name}: ${example.summary}`}
@@ -97,7 +97,7 @@ function ToolCard({ tool }: { tool: Tool }) {
       <div>
         <div className="mb-3.5 flex flex-wrap items-center gap-2">
           <span className="status border-acc/40 bg-acc/8 text-acc">in daily use</span>
-          <span className="rounded-full border border-vibe/25 bg-vibe/5 px-[9px] py-0.5 font-mono text-xs whitespace-nowrap text-vibe">
+          <span className="rounded-md border border-vibe/25 bg-vibe/5 px-2 py-[2px] font-mono text-xs whitespace-nowrap text-vibe">
             ✦ vibe coded
           </span>
         </div>

@@ -8,6 +8,10 @@
   --color-mut: #8a8a8f;
   --color-line: #2a2a2e;
   --color-line-hover: #3a3a40;
+  --color-s1-hover: #17171a;
+  --color-s0: #0f0f11;
+  --color-frame: #26262a;
+  /* Green is the one accent. Vibe and hand are only for the tags that say how a project was made. */
   --color-acc: #9fb8a0;
   --color-wip: #d9c38f;
   --color-vibe: #cdb8e8;
@@ -60,7 +64,7 @@
     overflow-x: clip;
   }
   ::selection {
-    background: #9fb8a044;
+    background: color-mix(in srgb, var(--color-acc) 27%, transparent);
   }
   :focus-visible {
     outline: 2px solid var(--color-acc);
@@ -142,7 +146,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(260px circle at var(--x) var(--y), #9fb8a0cc, transparent 60%);
+    background: radial-gradient(260px circle at var(--x) var(--y), color-mix(in srgb, var(--color-acc) 80%, transparent), transparent 60%);
     opacity: 0;
     transition: opacity 0.3s;
     z-index: -1;
@@ -166,7 +170,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(600px circle at var(--x) var(--y), #9fb8a014, transparent 45%);
+    background: radial-gradient(600px circle at var(--x) var(--y), color-mix(in srgb, var(--color-acc) 8%, transparent), transparent 45%);
     pointer-events: none;
   }
 
@@ -181,7 +185,7 @@
   .phone {
     width: min(34%, 190px);
     border-radius: 22px;
-    border: 5px solid #26262a;
+    border: 5px solid var(--color-frame);
     background: #000;
     overflow: hidden;
     box-shadow: 0 24px 50px #000a;
