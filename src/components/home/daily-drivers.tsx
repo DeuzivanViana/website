@@ -69,7 +69,7 @@ function ToolExamples({ name, examples }: { name: string; examples: ToolExample[
           const { src, width, height } = toolImage(example.image);
           return (
             <li key={example.name} className="text-center">
-              <div className="mx-auto w-full max-w-[170px] overflow-hidden rounded-[18px] border-4 border-[#26262a] bg-black shadow-[0_18px_40px_#0009]">
+              <div className="example-phone mx-auto w-full max-w-[170px] overflow-hidden rounded-[18px] border-4 border-[#26262a] bg-black shadow-[0_18px_40px_#0009]">
                 <Image
                   src={src}
                   alt={`${example.name}: ${example.summary}`}

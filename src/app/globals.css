@@ -205,6 +205,23 @@
   .tool-card:hover .phones .phone:nth-child(3) {
     transform: rotate(8deg) translate(-10%, 4%);
   }
+  .tool-card:hover .phones .phone:nth-child(2) {
+    transform: translateY(-3%);
+  }
+  .tool-card:hover .combo .phone {
+    transform: rotate(7deg) translateY(-3%);
+  }
+
+  /* Example phones under a tool card lean left and right in turn when hovered. */
+  .example-phone {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  li:nth-child(odd):hover > .example-phone {
+    transform: rotate(-4deg) translateY(-6px);
+  }
+  li:nth-child(even):hover > .example-phone {
+    transform: rotate(4deg) translateY(-6px);
+  }
   .combo .phone {
     position: absolute;
     right: 0;
