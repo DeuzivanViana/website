@@ -16,7 +16,7 @@ type Filter = (typeof archiveFilters)[number];
 function ArchiveRow({ project }: { project: Project }) {
   const body = (
     <>
-      <div className="grid aspect-video w-[72px] place-items-center overflow-hidden rounded-md border border-line bg-s2 font-mono text-xs text-mut md:w-24">
+      <div className="shot grid aspect-video w-[72px] place-items-center overflow-hidden rounded-md border border-line bg-s2 font-mono text-xs text-mut md:w-24">
         {project.image ? (
           <Image src={projectImage(project.image)} alt="" width={96} height={54} className="h-full w-full object-cover" />
         ) : (
